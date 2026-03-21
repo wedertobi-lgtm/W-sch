@@ -6,339 +6,99 @@
 <title>Wäsche krähen 🐓</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --sky: #fff8e7;
-    --sun: #FFD93D;
-    --rust: #c0392b;
-    --barn: #7B2D00;
-    --grass: #4CAF50;
-    --dark: #2c1a0e;
-    --cream: #FFF3CD;
-    --shadow: rgba(44,26,14,0.18);
+    --sky: #fff8e7; --sun: #FFD93D; --rust: #c0392b;
+    --barn: #7B2D00; --cream: #FFF3CD; --shadow: rgba(44,26,14,0.18);
   }
 
   body {
-    min-height: 100vh;
-    background: var(--sky);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Nunito', sans-serif;
-    overflow: hidden;
-    position: relative;
+    min-height: 100vh; background: var(--sky);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Nunito', sans-serif; overflow-x: hidden; position: relative;
   }
-
-  /* Sky gradient */
   body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(180deg, #ffe8b0 0%, #fff8e7 55%, #c8e6c9 100%);
-    z-index: 0;
+    content: ''; position: fixed; inset: 0;
+    background: linear-gradient(180deg, #ffe8b0 0%, #fff8e7 55%, #c8e6c9 100%); z-index: 0;
   }
 
-  /* Sun */
-  .sun {
-    position: fixed;
-    top: 32px;
-    right: 60px;
-    width: 72px;
-    height: 72px;
-    background: var(--sun);
-    border-radius: 50%;
-    box-shadow: 0 0 0 16px #ffe08a55, 0 0 0 32px #ffd93d22;
-    animation: pulse-sun 3s ease-in-out infinite;
-    z-index: 1;
-  }
+  .sun { position: fixed; top: 32px; right: 60px; width: 72px; height: 72px; background: var(--sun); border-radius: 50%; box-shadow: 0 0 0 16px #ffe08a55, 0 0 0 32px #ffd93d22; animation: pulse-sun 3s ease-in-out infinite; z-index: 1; }
+  @keyframes pulse-sun { 0%,100% { box-shadow: 0 0 0 16px #ffe08a55, 0 0 0 32px #ffd93d22; } 50% { box-shadow: 0 0 0 24px #ffe08a55, 0 0 0 48px #ffd93d22; } }
 
-  @keyframes pulse-sun {
-    0%,100% { box-shadow: 0 0 0 16px #ffe08a55, 0 0 0 32px #ffd93d22; }
-    50% { box-shadow: 0 0 0 24px #ffe08a55, 0 0 0 48px #ffd93d22; }
-  }
-
-  /* Clouds */
-  .cloud {
-    position: fixed;
-    background: white;
-    border-radius: 50px;
-    opacity: 0.85;
-    z-index: 1;
-    animation: drift linear infinite;
-  }
-  .cloud::before, .cloud::after {
-    content: '';
-    position: absolute;
-    background: white;
-    border-radius: 50%;
-  }
+  .cloud { position: fixed; background: white; border-radius: 50px; opacity: 0.85; z-index: 1; animation: drift linear infinite; }
+  .cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; }
   .c1 { width: 120px; height: 38px; top: 60px; left: -140px; animation-duration: 28s; }
-  .c1::before { width: 60px; height: 60px; top: -30px; left: 18px; }
-  .c1::after { width: 40px; height: 40px; top: -20px; left: 58px; }
+  .c1::before { width: 60px; height: 60px; top: -30px; left: 18px; } .c1::after { width: 40px; height: 40px; top: -20px; left: 58px; }
   .c2 { width: 80px; height: 26px; top: 110px; left: -100px; animation-duration: 38s; animation-delay: -12s; opacity: 0.6; }
-  .c2::before { width: 40px; height: 40px; top: -20px; left: 12px; }
-  .c2::after { width: 28px; height: 28px; top: -14px; left: 40px; }
+  .c2::before { width: 40px; height: 40px; top: -20px; left: 12px; } .c2::after { width: 28px; height: 28px; top: -14px; left: 40px; }
   @keyframes drift { from { transform: translateX(-200px); } to { transform: translateX(110vw); } }
 
-  /* Grass ground */
-  .ground {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    height: 80px;
-    background: linear-gradient(180deg, #66BB6A 0%, #388E3C 100%);
-    z-index: 1;
-    border-radius: 60% 60% 0 0 / 30px 30px 0 0;
-  }
+  .ground { position: fixed; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(180deg, #66BB6A 0%, #388E3C 100%); z-index: 1; border-radius: 60% 60% 0 0 / 30px 30px 0 0; }
 
-  /* Wäscheleine */
-  .leine-wrap {
-    position: fixed;
-    top: 90px;
-    left: 0; right: 0;
-    display: flex;
-    justify-content: center;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .leine {
-    width: 70vw;
-    max-width: 500px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--barn), #a04000, var(--barn));
-    border-radius: 2px;
-    position: relative;
-    transform: rotate(-1.5deg);
-    box-shadow: 0 2px 8px var(--shadow);
-  }
-  .leine::before, .leine::after {
-    content: '';
-    position: absolute;
-    top: -28px;
-    width: 10px; height: 30px;
-    background: var(--barn);
-    border-radius: 3px;
-  }
-  .leine::before { left: -5px; }
-  .leine::after { right: -5px; }
+  .leine-wrap { position: fixed; top: 90px; left: 0; right: 0; display: flex; justify-content: center; z-index: 2; pointer-events: none; }
+  .leine { width: 70vw; max-width: 500px; height: 4px; background: linear-gradient(90deg, var(--barn), #a04000, var(--barn)); border-radius: 2px; position: relative; transform: rotate(-1.5deg); box-shadow: 0 2px 8px var(--shadow); }
+  .leine::before, .leine::after { content: ''; position: absolute; top: -28px; width: 10px; height: 30px; background: var(--barn); border-radius: 3px; }
+  .leine::before { left: -5px; } .leine::after { right: -5px; }
+  .kleider { display: flex; gap: 18px; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); }
+  .kleid { font-size: 1.9rem; animation: swing 3.5s ease-in-out infinite; transform-origin: top center; filter: drop-shadow(1px 2px 3px var(--shadow)); }
+  .kleid:nth-child(2) { animation-delay: 0.5s; } .kleid:nth-child(3) { animation-delay: 1s; } .kleid:nth-child(4) { animation-delay: 1.5s; } .kleid:nth-child(5) { animation-delay: 0.8s; }
+  @keyframes swing { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
-  /* Kleidungsstücke */
-  .kleider {
-    display: flex;
-    gap: 18px;
-    position: absolute;
-    top: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  .kleid {
-    font-size: 1.9rem;
-    animation: swing 3.5s ease-in-out infinite;
-    transform-origin: top center;
-    filter: drop-shadow(1px 2px 3px var(--shadow));
-  }
-  .kleid:nth-child(2) { animation-delay: 0.5s; }
-  .kleid:nth-child(3) { animation-delay: 1s; }
-  .kleid:nth-child(4) { animation-delay: 1.5s; }
-  .kleid:nth-child(5) { animation-delay: 0.8s; }
-  @keyframes swing {
-    0%,100% { transform: rotate(-6deg); }
-    50% { transform: rotate(6deg); }
-  }
+  #browserWarning { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 999; background: #FF6B35; color: white; text-align: center; padding: 12px 16px; font-size: 0.88rem; font-weight: 700; line-height: 1.5; }
 
-  /* Main card */
-  .card {
-    position: relative;
-    z-index: 10;
-    background: white;
-    border-radius: 32px;
-    padding: 48px 44px 44px;
-    text-align: center;
-    box-shadow: 0 12px 48px var(--shadow), 0 2px 0 #ffe08a;
-    max-width: 380px;
-    width: 90vw;
-    border: 3px solid #ffe8b0;
-    margin-top: 40px;
-  }
+  .role-switch { position: relative; z-index: 10; display: flex; gap: 8px; margin-bottom: 14px; background: white; border-radius: 16px; padding: 6px; box-shadow: 0 4px 16px var(--shadow); margin-top: 160px; }
+  .role-btn { padding: 8px 22px; border: none; border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 900; cursor: pointer; transition: all 0.2s; background: transparent; color: #aaa; }
+  .role-btn.active { background: var(--barn); color: white; }
 
-  .card-title {
-    font-family: 'Fredoka One', cursive;
-    font-size: 1.6rem;
-    color: var(--barn);
-    margin-bottom: 6px;
-    letter-spacing: 0.5px;
-  }
+  .card { position: relative; z-index: 10; background: white; border-radius: 32px; padding: 36px 36px 32px; text-align: center; box-shadow: 0 12px 48px var(--shadow), 0 2px 0 #ffe08a; max-width: 380px; width: 90vw; border: 3px solid #ffe8b0; }
+  .card-title { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--barn); margin-bottom: 6px; }
+  .card-sub { font-size: 0.95rem; color: #888; margin-bottom: 24px; font-weight: 700; }
 
-  .card-sub {
-    font-size: 0.95rem;
-    color: #888;
-    margin-bottom: 36px;
-    font-weight: 700;
-  }
-
-  /* Chicken button */
-  .btn-wrap {
-    position: relative;
-    display: inline-block;
-    margin-bottom: 28px;
-  }
-
-  .btn-glow {
-    position: absolute;
-    inset: -12px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #FF6B3555 0%, transparent 70%);
-    animation: glow-pulse 2s ease-in-out infinite;
-  }
-  @keyframes glow-pulse {
-    0%,100% { transform: scale(0.9); opacity: 0.6; }
-    50% { transform: scale(1.1); opacity: 1; }
-  }
-
-  .btn-chicken {
-    position: relative;
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    background: linear-gradient(145deg, #FF6B35, #c0392b);
-    box-shadow: 0 6px 0 #8b1a0e, 0 12px 32px rgba(192,57,43,0.35);
-    transition: transform 0.1s, box-shadow 0.1s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 5rem;
-    outline: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .btn-chicken:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #8b1a0e, 0 18px 40px rgba(192,57,43,0.4); }
-  .btn-chicken:active, .btn-chicken.pressed {
-    transform: translateY(4px) scale(0.96);
-    box-shadow: 0 2px 0 #8b1a0e, 0 6px 20px rgba(192,57,43,0.3);
-  }
-
-  .kraeh-text {
-    font-family: 'Fredoka One', cursive;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    color: #FF6B35;
-    text-transform: uppercase;
-    margin-top: 10px;
-    opacity: 0.7;
-  }
-
-  /* Status area */
-  .status-box {
-    background: var(--cream);
-    border-radius: 16px;
-    padding: 14px 20px;
-    margin-bottom: 20px;
-    border: 2px solid #ffe8b0;
-    min-height: 60px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-  }
-
+  .status-box { background: var(--cream); border-radius: 16px; padding: 14px 20px; margin-bottom: 20px; border: 2px solid #ffe8b0; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: all 0.3s; }
+  .status-box.green { background: #e8f5e9; border-color: #a5d6a7; }
+  .status-box.red { background: #fff3f3; border-color: #ffcdd2; }
   .status-emoji { font-size: 1.5rem; }
-  .status-msg {
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--barn);
-    line-height: 1.4;
-  }
-  .status-count {
-    font-size: 0.78rem;
-    color: #aaa;
-    font-weight: 700;
-  }
+  .status-msg { font-size: 0.92rem; font-weight: 700; color: var(--barn); line-height: 1.4; }
+  .status-sub { font-size: 0.76rem; color: #aaa; font-weight: 700; }
 
-  /* SMS Button */
-  .btn-sms {
-    display: none;
-    width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg, #25D366, #128C7E);
-    color: white;
-    border: none;
-    border-radius: 14px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 1rem;
-    font-weight: 900;
-    cursor: pointer;
-    letter-spacing: 0.5px;
-    box-shadow: 0 4px 0 #0a5c52, 0 8px 20px rgba(18,140,126,0.3);
-    transition: transform 0.1s, box-shadow 0.1s;
-    text-decoration: none;
-    margin-bottom: 10px;
-  }
-  .btn-sms:active { transform: translateY(2px); box-shadow: 0 2px 0 #0a5c52; }
-  .btn-sms.show { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-wrap { position: relative; display: inline-block; margin-bottom: 18px; }
+  .btn-glow { position: absolute; inset: -12px; border-radius: 50%; background: radial-gradient(circle, #FF6B3555 0%, transparent 70%); animation: glow-pulse 2s ease-in-out infinite; }
+  @keyframes glow-pulse { 0%,100% { transform: scale(0.9); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 1; } }
+  .btn-chicken { position: relative; width: 130px; height: 130px; border-radius: 50%; border: none; cursor: pointer; background: linear-gradient(145deg, #FF6B35, #c0392b); box-shadow: 0 6px 0 #8b1a0e, 0 12px 32px rgba(192,57,43,0.35); display: flex; align-items: center; justify-content: center; font-size: 4.5rem; outline: none; -webkit-tap-highlight-color: transparent; transition: transform 0.1s, box-shadow 0.1s; }
+  .btn-chicken:active { transform: translateY(4px) scale(0.96); box-shadow: 0 2px 0 #8b1a0e; }
+  .btn-chicken:disabled { opacity: 0.4; cursor: default; }
+  .kraeh-text { font-family: 'Fredoka One', cursive; font-size: 0.85rem; letter-spacing: 1px; color: #FF6B35; text-transform: uppercase; margin-top: 8px; opacity: 0.7; }
 
-  .btn-reset {
-    background: none;
-    border: 2px solid #ddd;
-    color: #aaa;
-    border-radius: 10px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 700;
-    padding: 7px 18px;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: none;
-  }
-  .btn-reset:hover { border-color: var(--rust); color: var(--rust); }
+  .badge { position: absolute; top: -6px; right: -6px; background: var(--sun); color: var(--barn); font-family: 'Fredoka One', cursive; font-size: 1rem; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid white; box-shadow: 0 2px 8px var(--shadow); opacity: 0; transition: opacity 0.3s; }
+  .badge.show { opacity: 1; }
+
+  .btn-action { display: none; width: 100%; padding: 13px; border: none; border-radius: 14px; color: white; font-family: 'Nunito', sans-serif; font-size: 0.98rem; font-weight: 900; cursor: pointer; transition: transform 0.1s; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .btn-action.show { display: flex; }
+  .btn-wa { background: linear-gradient(135deg, #25D366, #128C7E); box-shadow: 0 4px 0 #0a5c52; }
+  .btn-sms-style { background: linear-gradient(135deg, #007AFF, #0051a8); box-shadow: 0 4px 0 #003d80; }
+  .btn-action:active { transform: translateY(2px); box-shadow: none !important; }
+
+  .btn-done { width: 100%; padding: 18px; border: none; border-radius: 18px; cursor: pointer; background: linear-gradient(145deg, #4CAF50, #2e7d32); box-shadow: 0 6px 0 #1b5e20, 0 12px 28px rgba(76,175,80,0.35); color: white; font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.1s, box-shadow 0.1s; margin-bottom: 12px; -webkit-tap-highlight-color: transparent; }
+  .btn-done:active { transform: translateY(4px); box-shadow: 0 2px 0 #1b5e20; }
+  .btn-done:disabled { background: #c8e6c9; color: #81c784; box-shadow: none; cursor: default; transform: none; }
+
+  .pending-banner { display: none; background: #fff3cd; border: 2px solid #ffc107; border-radius: 14px; padding: 14px 16px; margin-bottom: 18px; }
+  .pending-banner.show { display: block; }
+  .pending-banner-title { font-family: 'Fredoka One', cursive; font-size: 1.05rem; color: #7B4800; }
+  .pending-banner-sub { font-size: 0.8rem; color: #a06000; font-weight: 700; margin-top: 3px; }
+
+  .btn-reset { background: none; border: 2px solid #ddd; color: #aaa; border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 700; padding: 7px 18px; cursor: pointer; transition: all 0.2s; display: none; margin-top: 4px; }
   .btn-reset.show { display: inline-block; }
+  .btn-reset:hover { border-color: var(--rust); color: var(--rust); }
 
-  /* Flying emojis */
-  .emoji-fly {
-    position: fixed;
-    pointer-events: none;
-    font-size: 2.2rem;
-    z-index: 100;
-    animation: fly-up 1.4s ease-out forwards;
-  }
-  @keyframes fly-up {
-    0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(-180px) scale(0.3) rotate(40deg); opacity: 0; }
-  }
-
-  /* Chicken wobble on press */
-  @keyframes wobble {
-    0% { transform: rotate(0deg) scale(1); }
-    15% { transform: rotate(-15deg) scale(1.1); }
-    30% { transform: rotate(12deg) scale(1.08); }
-    45% { transform: rotate(-8deg) scale(1.05); }
-    60% { transform: rotate(5deg) scale(1.02); }
-    75% { transform: rotate(-3deg) scale(1.01); }
-    100% { transform: rotate(0deg) scale(1); }
-  }
+  .emoji-fly { position: fixed; pointer-events: none; font-size: 2.2rem; z-index: 100; animation: fly-up 1.4s ease-out forwards; }
+  @keyframes fly-up { 0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translateY(-180px) scale(0.3) rotate(40deg); opacity: 0; } }
+  @keyframes wobble { 0% { transform: rotate(0deg) scale(1); } 15% { transform: rotate(-15deg) scale(1.1); } 30% { transform: rotate(12deg) scale(1.08); } 45% { transform: rotate(-8deg) scale(1.05); } 60% { transform: rotate(5deg) scale(1.02); } 75% { transform: rotate(-3deg) scale(1.01); } 100% { transform: rotate(0deg) scale(1); } }
   .btn-chicken.wobble { animation: wobble 0.7s ease-in-out; }
 
-  /* Counter badge */
-  .badge {
-    position: absolute;
-    top: -6px; right: -6px;
-    background: var(--sun);
-    color: var(--barn);
-    font-family: 'Fredoka One', cursive;
-    font-size: 1rem;
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    border: 3px solid white;
-    box-shadow: 0 2px 8px var(--shadow);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .badge.show { opacity: 1; }
+  #viewFrau, #viewTobias { display: none; }
+  #viewFrau.active, #viewTobias.active { display: block; }
 </style>
 </head>
 <body>
@@ -351,183 +111,219 @@
 <div class="leine-wrap">
   <div class="leine">
     <div class="kleider">
-      <span class="kleid">👕</span>
-      <span class="kleid">👖</span>
-      <span class="kleid">🧦</span>
-      <span class="kleid">👗</span>
-      <span class="kleid">🩲</span>
+      <span class="kleid">👕</span><span class="kleid">👖</span>
+      <span class="kleid">🧦</span><span class="kleid">👗</span><span class="kleid">🩲</span>
     </div>
   </div>
 </div>
 
-<div id="browserWarning" style="display:none; position:fixed; top:0; left:0; right:0; z-index:999; background:#FF6B35; color:white; text-align:center; padding:12px 16px; font-family:'Nunito',sans-serif; font-size:0.88rem; font-weight:700; line-height:1.5;">
-  ⚠️ Öffne diese Seite in <strong>Safari oder Chrome</strong><br>damit WhatsApp/SMS funktioniert!<br>
-  <span style="font-size:0.78rem; opacity:0.9;">Teilen → "Im Browser öffnen"</span>
+<div id="browserWarning">
+  ⚠️ Öffne diese Seite in <strong>Safari oder Chrome</strong> – sonst funktioniert WhatsApp/SMS nicht!<br>
+  <span style="font-size:0.78rem;opacity:0.9;">Teilen → "Im Browser öffnen"</span>
 </div>
 
-<div class="card">
+<div class="role-switch">
+  <button class="role-btn" id="btnRoleFrau" onclick="setRole('frau')">👩 Ich bin's</button>
+  <button class="role-btn" id="btnRoleTobias" onclick="setRole('tobias')">👨 Tobias</button>
+</div>
+
+<!-- ── FRAU ANSICHT ── -->
+<div class="card" id="viewFrau">
   <div class="card-title">🐓 Wäsche krähen</div>
   <div class="card-sub">Für Tobias • Falte endlich zusammen!</div>
 
-  <div class="status-box">
-    <span class="status-emoji" id="statusEmoji">😴</span>
-    <div class="status-msg" id="statusMsg">Noch keine Meldung</div>
-    <div class="status-count" id="statusCount"></div>
+  <div class="status-box" id="frauBox">
+    <span class="status-emoji" id="frauEmoji">😴</span>
+    <div class="status-msg" id="frauMsg">Noch keine Meldung</div>
+    <div class="status-sub" id="frauSub"></div>
   </div>
 
   <div class="btn-wrap">
     <div class="btn-glow"></div>
-    <button class="btn-chicken" id="btnChicken" onclick="kraeh()" title="Krähen!">🐓
-      <span class="badge" id="badge">1</span>
+    <button class="btn-chicken" id="btnChicken" onclick="kraeh()">🐓
+      <span class="badge" id="badge"></span>
     </button>
   </div>
-  <div class="kraeh-text">Drück mich!</div>
+  <div class="kraeh-text" id="kraehText">Drück mich!</div>
+  <br>
 
-  <br><br>
+  <a class="btn-action btn-wa" id="btnWA" href="#" onclick="sendWhatsApp(); return false;">💬 WhatsApp an Tobias</a>
+  <button class="btn-reset" id="btnReset" onclick="resetAll()">↺ Neue Wäsche</button>
+</div>
 
-  <a class="btn-sms" id="btnSMS" href="#" onclick="sendWhatsApp()" style="background:linear-gradient(135deg,#25D366,#128C7E);">
-    <span>💬</span> WhatsApp an Tobias
-  </a>
-  <a class="btn-sms" id="btnSMS2" href="#" onclick="sendSMS()" style="background:linear-gradient(135deg,#007AFF,#0051a8); display:none; margin-top:0;">
-    <span>📱</span> SMS an Tobias
-  </a>
+<!-- ── TOBIAS ANSICHT ── -->
+<div class="card" id="viewTobias">
+  <div class="card-title">👕 Wäsche erledigen</div>
+  <div class="card-sub">Hast du die Wäsche gefaltet?</div>
 
-  <button class="btn-reset" id="btnReset" onclick="resetAll()">↺ Zurücksetzen</button>
+  <div class="pending-banner" id="pendingBanner">
+    <div class="pending-banner-title">🚨 Auftrag offen!</div>
+    <div class="pending-banner-sub" id="pendingTime"></div>
+  </div>
+
+  <div class="status-box" id="tobiasBox">
+    <span class="status-emoji" id="tobiasEmoji">😴</span>
+    <div class="status-msg" id="tobiasMsg">Kein Auftrag</div>
+    <div class="status-sub" id="tobiasSub"></div>
+  </div>
+
+  <button class="btn-done" id="btnDone" onclick="markDone()" disabled>✅ Wäsche ist gefaltet!</button>
+
+  <a class="btn-action btn-wa" id="btnDoneWA" href="#" onclick="sendDoneWA(); return false;">💬 Bestätigung per WhatsApp</a>
 </div>
 
 <script>
-  // In-App-Browser erkennen
   const ua = navigator.userAgent;
-  const isInApp = /FBAN|FBAV|Instagram|Twitter|Line|WeChat|MicroMessenger|Claude|Anthropic/.test(ua) 
+  const isInApp = /FBAN|FBAV|Instagram|Twitter|Line|WeChat|MicroMessenger|Claude|Anthropic/.test(ua)
     || (ua.includes('Mobile') && !ua.includes('Safari') && !ua.includes('Chrome') && !ua.includes('Firefox'));
-  if (isInApp) {
-    document.getElementById('browserWarning').style.display = 'block';
-    document.querySelector('.card').style.marginTop = '80px';
+  if (isInApp) document.getElementById('browserWarning').style.display = 'block';
+
+  const TOBIAS = '41793761710';
+  const FRAU = '41794286862';
+
+  // State
+  function load() { try { return JSON.parse(localStorage.getItem('waesche') || '{}'); } catch { return {}; } }
+  function save(s) { try { localStorage.setItem('waesche', JSON.stringify(s)); } catch {} }
+  let S = load(); // { status: 'idle'|'pending'|'done', count, since, doneAt }
+
+  function setRole(role) {
+    document.getElementById('btnRoleFrau').classList.toggle('active', role === 'frau');
+    document.getElementById('btnRoleTobias').classList.toggle('active', role === 'tobias');
+    document.getElementById('viewFrau').classList.toggle('active', role === 'frau');
+    document.getElementById('viewTobias').classList.toggle('active', role === 'tobias');
+    role === 'frau' ? renderFrau() : renderTobias();
   }
 
-  let count = 0;
-  const TOBIAS_NR = '+41793761710';
+  function renderFrau() {
+    const cnt = S.count || 0;
+    const badge = document.getElementById('badge');
+    badge.textContent = cnt || '';
+    badge.classList.toggle('show', cnt > 0);
 
-  const sounds = [
-    // Hahn-Sound via Web Audio API (synthetisch)
-  ];
-
-  function playKraeh() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-
-      function note(freq, start, dur, vol = 0.4) {
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.connect(g); g.connect(ctx.destination);
-        o.type = 'sawtooth';
-        o.frequency.setValueAtTime(freq, ctx.currentTime + start);
-        o.frequency.exponentialRampToValueAtTime(freq * 1.8, ctx.currentTime + start + dur * 0.3);
-        o.frequency.exponentialRampToValueAtTime(freq * 0.5, ctx.currentTime + start + dur);
-        g.gain.setValueAtTime(0, ctx.currentTime + start);
-        g.gain.linearRampToValueAtTime(vol, ctx.currentTime + start + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
-        o.start(ctx.currentTime + start);
-        o.stop(ctx.currentTime + start + dur + 0.05);
-      }
-
-      // Kikeriki!
-      note(400, 0.0, 0.18, 0.5);
-      note(600, 0.2, 0.12, 0.4);
-      note(500, 0.35, 0.10, 0.35);
-      note(700, 0.48, 0.22, 0.5);
-      note(550, 0.72, 0.35, 0.45);
-    } catch(e) {}
-  }
-
-  function spawnEmojis() {
-    const emojis = ['🐓','🪶','✨','💥','🧺','👕'];
-    const btn = document.getElementById('btnChicken');
-    const rect = btn.getBoundingClientRect();
-    for (let i = 0; i < 5; i++) {
-      setTimeout(() => {
-        const el = document.createElement('div');
-        el.className = 'emoji-fly';
-        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        el.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*80) + 'px';
-        el.style.top = (rect.top + rect.height/2) + 'px';
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1500);
-      }, i * 80);
+    if (S.status === 'done') {
+      set('frauBox', 'green', '🎉', 'Tobias hat die Wäsche gefaltet!', S.doneAt ? 'Erledigt: ' + fmt(S.doneAt) : '');
+      document.getElementById('btnChicken').disabled = true;
+      document.getElementById('kraehText').textContent = 'Erledigt ✅';
+      show('btnWA', false); show('btnReset', true);
+    } else if (S.status === 'pending') {
+      const msgs = [['🧺','Wäsche wartet auf Tobias!'],['😤','Noch immer nicht gefaltet?!'],['🙄','Tobias... ernsthaft.'],['🚨','ALARM! Die Wäsche rebelliert!'],['💀','Die Wäsche hat genug gewartet.']];
+      const [e, m] = msgs[Math.min(cnt-1, msgs.length-1)];
+      set('frauBox', 'red', e, m, cnt > 1 ? cnt+'× gedrückt' : '');
+      document.getElementById('btnChicken').disabled = false;
+      document.getElementById('kraehText').textContent = 'Drück mich!';
+      show('btnWA', true); show('btnReset', true);
+    } else {
+      set('frauBox', '', '😴', 'Noch keine Meldung', '');
+      document.getElementById('btnChicken').disabled = false;
+      document.getElementById('kraehText').textContent = 'Drück mich!';
+      show('btnWA', false); show('btnReset', false);
     }
   }
 
+  function renderTobias() {
+    const banner = document.getElementById('pendingBanner');
+    if (S.status === 'pending') {
+      set('tobiasBox', 'red', '🚨', `Wäsche wartet! (${S.count||1}× gemeldet)`, S.since ? 'Seit: '+fmt(S.since) : '');
+      banner.classList.add('show');
+      document.getElementById('pendingTime').textContent = S.since ? 'Gemeldet: '+fmt(S.since) : '';
+      document.getElementById('btnDone').disabled = false;
+      show('btnDoneWA', false);
+    } else if (S.status === 'done') {
+      set('tobiasBox', 'green', '✅', 'Wäsche ist gefaltet!', S.doneAt ? 'Erledigt: '+fmt(S.doneAt) : '');
+      banner.classList.remove('show');
+      const btn = document.getElementById('btnDone');
+      btn.disabled = true; btn.innerHTML = '✅ Bereits erledigt';
+      show('btnDoneWA', true);
+    } else {
+      set('tobiasBox', '', '😴', 'Kein Auftrag', '');
+      banner.classList.remove('show');
+      document.getElementById('btnDone').disabled = true;
+      document.getElementById('btnDone').innerHTML = '✅ Wäsche ist gefaltet!';
+      show('btnDoneWA', false);
+    }
+  }
+
+  function set(boxId, cls, emoji, msg, sub) {
+    const box = document.getElementById(boxId);
+    box.className = 'status-box' + (cls ? ' '+cls : '');
+    document.getElementById(boxId.replace('Box','Emoji')).textContent = emoji;
+    document.getElementById(boxId.replace('Box','Msg')).textContent = msg;
+    document.getElementById(boxId.replace('Box','Sub')).textContent = sub;
+  }
+  function show(id, visible) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('show', visible);
+  }
+
   function kraeh() {
-    count++;
-    playKraeh();
-    spawnEmojis();
-
+    if (S.status === 'done') return;
+    S.count = (S.count||0) + 1;
+    S.status = 'pending';
+    if (!S.since) S.since = Date.now();
+    save(S);
+    playKraeh(); spawnEmojis('btnChicken', ['🐓','🪶','✨','💥','🧺','👕']);
     const btn = document.getElementById('btnChicken');
-    btn.classList.remove('wobble');
-    void btn.offsetWidth;
-    btn.classList.add('wobble');
+    btn.classList.remove('wobble'); void btn.offsetWidth; btn.classList.add('wobble');
     setTimeout(() => btn.classList.remove('wobble'), 700);
-
-    const badge = document.getElementById('badge');
-    badge.textContent = count;
-    badge.classList.add('show');
-
-    const msgs = [
-      ['🧺', 'Wäsche wartet auf dich!'],
-      ['😤', 'Noch immer nicht gefaltet?!'],
-      ['🙄', 'Tobias... ernsthaft.'],
-      ['🚨', 'ALARM! Die Wäsche rebelliert!'],
-      ['💀', 'Die Wäsche hat genug gewartet.'],
-    ];
-    const [emoji, msg] = msgs[Math.min(count - 1, msgs.length - 1)];
-    document.getElementById('statusEmoji').textContent = emoji;
-    document.getElementById('statusMsg').textContent = msg;
-    document.getElementById('statusCount').textContent = count > 1 ? `${count}× gedrückt` : '';
-
-    document.getElementById('btnSMS').classList.add('show');
-    document.getElementById('btnSMS2').classList.add('show');
-    document.getElementById('btnReset').classList.add('show');
+    renderFrau();
   }
 
-  function getWhatsAppText() {
-    const texte = [
-      '🐓 Kikeriki! Die Wäsche muss gefaltet werden!',
-      '🧺 Bitte falte endlich die Wäsche zusammen! 🐓',
-      '🚨 Ich habe ${count}× gedrückt. Bitte falte die Wäsche! 🐓',
-      '😤 Ich warte noch immer... Die Wäsche auch. 🧺🐓',
-    ];
-    const t = count >= 3
-      ? `🚨 Ich habe ${count}× gedrückt. Bitte falte JETZT die Wäsche! 🐓`
-      : texte[Math.min(count-1, texte.length-1)];
-    return encodeURIComponent(t);
+  function markDone() {
+    S.status = 'done'; S.doneAt = Date.now(); save(S);
+    const btn = document.getElementById('btnDone');
+    btn.disabled = true; btn.innerHTML = '✅ Bereits erledigt';
+    show('btnDoneWA', true);
+    spawnEmojis('btnDone', ['✅','🙌','🎉','👕','🥳']);
+    renderTobias();
+    // Nach WhatsApp-Senden: Status zurücksetzen → Isabelle kann neu krähen
   }
 
-  function sendWhatsApp() {
-    const text = getWhatsAppText();
-    // Direkt WhatsApp App öffnen (funktioniert auf Mobilgeräten)
-    window.location.href = `whatsapp://send?phone=41793761710&text=${text}`;
-    // Fallback nach 1.5s auf Web-Version
-    setTimeout(() => {
-      window.open(`https://api.whatsapp.com/send?phone=41793761710&text=${text}`, '_blank');
-    }, 1500);
-  }
-
-  function sendSMS() {
-    const text = getWhatsAppText();
-    const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
-    window.location.href = `sms:+41793761710${sep}body=${text}`;
+  function sendDoneWA() {
+    const nr=FRAU||''; 
+    if(nr){window.location.href=`whatsapp://send?phone=${nr}&text=${doneText()}`;setTimeout(()=>window.open(`https://api.whatsapp.com/send?phone=${nr}&text=${doneText()}`,'_blank'),1500);}
+    else{window.open(`https://api.whatsapp.com/send?text=${doneText()}`,'_blank');}
+    // Status zurücksetzen damit Isabelle wieder krähen kann
+    setTimeout(() => { S = {}; save(S); renderFrau(); renderTobias(); }, 2000);
   }
 
   function resetAll() {
-    count = 0;
-    document.getElementById('statusEmoji').textContent = '😴';
-    document.getElementById('statusMsg').textContent = 'Noch keine Meldung';
-    document.getElementById('statusCount').textContent = '';
-    document.getElementById('badge').classList.remove('show');
-    document.getElementById('btnSMS').classList.remove('show');
-    document.getElementById('btnSMS2').classList.remove('show');
-    document.getElementById('btnReset').classList.remove('show');
+    S = {}; save(S);
+    document.getElementById('btnChicken').disabled = false;
+    document.getElementById('btnDone').innerHTML = '✅ Wäsche ist gefaltet!';
+    renderFrau(); renderTobias();
   }
+
+  function kraehText() {
+    const c = S.count||1;
+    if (c >= 3) return encodeURIComponent(`🚨 Ich habe ${c}× gedrückt – bitte falte JETZT die Wäsche! 🐓`);
+    return encodeURIComponent(['🐓 Kikeriki! Die Wäsche muss gefaltet werden!','🧺 Bitte falte endlich die Wäsche zusammen! 🐓','😤 Ich warte noch immer... Die Wäsche auch. 🧺🐓'][Math.min(c-1,2)]);
+  }
+  function doneText() { return encodeURIComponent('✅ Ich habe die Wäsche gefaltet! Alles erledigt 👕🙌'); }
+
+  function sendWhatsApp() { window.location.href=`whatsapp://send?phone=${TOBIAS}&text=${kraehText()}`; setTimeout(()=>window.open(`https://api.whatsapp.com/send?phone=${TOBIAS}&text=${kraehText()}`,'_blank'),1500); }
+
+  function fmt(ts) { const d=new Date(ts); return d.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'}); }
+
+  function playKraeh() {
+    try {
+      const ctx=new(window.AudioContext||window.webkitAudioContext)();
+      function note(f,s,d,v=0.4){const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sawtooth';o.frequency.setValueAtTime(f,ctx.currentTime+s);o.frequency.exponentialRampToValueAtTime(f*1.8,ctx.currentTime+s+d*0.3);o.frequency.exponentialRampToValueAtTime(f*0.5,ctx.currentTime+s+d);g.gain.setValueAtTime(0,ctx.currentTime+s);g.gain.linearRampToValueAtTime(v,ctx.currentTime+s+0.02);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+s+d);o.start(ctx.currentTime+s);o.stop(ctx.currentTime+s+d+0.05);}
+      note(400,0,0.18,0.5);note(600,0.2,0.12,0.4);note(500,0.35,0.1,0.35);note(700,0.48,0.22,0.5);note(550,0.72,0.35,0.45);
+    } catch(e){}
+  }
+
+  function spawnEmojis(btnId, emojis) {
+    const rect=document.getElementById(btnId).getBoundingClientRect();
+    for(let i=0;i<5;i++) setTimeout(()=>{
+      const el=document.createElement('div');el.className='emoji-fly';
+      el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.left=(rect.left+rect.width/2+(Math.random()-0.5)*80)+'px';
+      el.style.top=(rect.top+rect.height/2)+'px';
+      document.body.appendChild(el);setTimeout(()=>el.remove(),1500);
+    },i*80);
+  }
+
+  setRole('frau');
 </script>
 </body>
 </html>
